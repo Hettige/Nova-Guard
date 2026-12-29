@@ -1,0 +1,63 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; height: 100dvh; overflow: hidden; background: #02030a; color: #eaf2ff; font: 15px/1.55 system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+button { font: inherit; font-weight: 700; color: inherit; background: #131b36; border: 1px solid #34436f; border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #4de3ff; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 3px solid #ffc14d; outline-offset: 2px; }
+.primary { background: #4de3ff; border-color: #4de3ff; color: #04101c; }
+.big { font-size: 20px; padding: 12px 46px; }
+dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: #7f8fb6; }
+dd { font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+#hud { width: 100%; max-width: 1920px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; padding: 6px 14px; background: #0b1026; border-bottom: 1px solid #222c52; }
+#hud dl { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+#hud nav { display: flex; gap: 8px; }
+#lives { color: #4de3ff; min-width: 54px; }
+main { flex: 1; min-height: 0; display: flex; justify-content: center; }
+#stage { position: relative; width: 100%; max-width: 1920px; height: 100%; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 12px; overflow: auto; }
+.dim { background: rgb(3 6 20 / .82); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+h1, h2 { letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 22px rgb(77 227 255 / .8); line-height: 1.2; }
+h1 { font-size: clamp(34px, 8vw, 66px); }
+h2 { font-size: clamp(24px, 6vw, 48px); }
+.cards { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cards div { background: #101838; border: 1px solid #2a3766; border-radius: 12px; padding: 8px 16px; min-width: 104px; }
+.cards dd { font-size: 22px; color: #4de3ff; }
+#intro { position: fixed; inset: 0; z-index: 3; overflow: auto; background: radial-gradient(circle at 50% -10%, #1b2a5c, #02030a 65%); text-align: center; }
+.inner { width: min(1100px, 100%); margin: auto; padding: 28px 14px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.muted { color: #7f8fb6; font-size: 12px; margin-top: -8px; }
+.columns { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; width: 100%; text-align: left; }
+.box { background: #0c1230; border: 1px solid #222c52; border-radius: 14px; padding: 14px 16px; overflow-x: auto; }
+h3 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #4de3ff; margin: 4px 0 8px; }
+ul { padding-left: 18px; color: #b7c4e3; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #1d2646; }
+th { font-size: 11px; color: #7f8fb6; }
+#clear { font-size: 12px; font-weight: 500; }
+kbd { border: 1px solid #5567a0; border-radius: 5px; padding: 0 6px; font: 600 12px system-ui; }
+.credit { color: #b7c4e3; font-size: 13px; }
+.credit b { color: #ffc14d; }
+@media (min-width: 1200px) { #hud dl { gap: 4px 34px; } dd { font-size: 22px; } }
+@media (max-width: 680px) {
+  .columns { grid-template-columns: 1fr; }
+  #hud { padding: 6px 8px; gap: 6px; }
+  #hud dl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px 4px; width: 100%; }
+  #hud nav { width: 100%; }
+  #hud button { flex: 1; padding: 6px; font-size: 13px; }
+  dd { font-size: 14px; }
+  dt { font-size: 9px; letter-spacing: .04em; }
+}
+/* A phone on its side keeps the height for the game. */
+@media (max-height: 500px) {
+  #hud { flex-wrap: nowrap; padding: 3px 8px; gap: 8px; }
+  #hud dl { flex-wrap: nowrap; gap: 0 10px; overflow-x: auto; width: auto; display: flex; }
+  #hud nav { width: auto; }
+  #hud button { flex: none; padding: 3px 9px; font-size: 12px; }
+  dt { font-size: 8.5px; letter-spacing: 0; }
+  dd { font-size: 13px; }
+  .screen { gap: 6px; }
+  .screen h2 { font-size: 22px; }
+}

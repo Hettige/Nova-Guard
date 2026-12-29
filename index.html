@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nova Guard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23070a1a'/><path d='M16 4l9 23-9-6-9 6z' fill='%234de3ff'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud">
+    <dl>
+      <div><dt>Score</dt><dd id="score">0</dd></div>
+      <div><dt>Best</dt><dd id="best">0</dd></div>
+      <div><dt>Level</dt><dd id="level">1</dd></div>
+      <div><dt>Lives</dt><dd id="lives"></dd></div>
+      <div><dt>Invaders</dt><dd id="left">24</dd></div>
+      <div><dt>Destroyed</dt><dd id="kills">0</dd></div>
+      <div><dt>Accuracy</dt><dd id="acc">–</dd></div>
+      <div><dt>Streak</dt><dd id="streak">0</dd></div>
+      <div><dt>Time</dt><dd id="time">0:00</dd></div>
+    </dl>
+    <nav>
+      <button id="pause" type="button">⏸ Pause</button>
+      <button id="exit" type="button">✕ Exit</button>
+      <button id="mute" type="button">🔊 Sound</button>
+    </nav>
+  </div>
+  <main>
+    <div id="stage"><canvas id="game" width="900" height="630" aria-label="Nova Guard game area"></canvas>
+      <div id="levelup" class="screen" hidden><h2>LEVEL <b id="next">2</b></h2><p id="cleared"></p></div>
+      <div id="paused" class="screen dim" hidden>
+        <h2 id="pause-title">Paused</h2>
+        <p id="pause-info"></p>
+        <div class="row">
+          <button id="resume" class="primary" type="button">Resume</button>
+          <button id="restart" type="button">Restart</button>
+          <button id="quit" type="button">Exit to home</button>
+        </div>
+      </div>
+      <div id="over" class="screen dim" hidden>
+        <h2>Game over</h2>
+        <dl id="summary" class="cards"></dl>
+        <div class="row">
+          <button id="again" class="primary" type="button">Play again</button>
+          <button id="home" type="button">Home</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="intro">
+    <div class="inner">
+      <h1>Nova Guard</h1>
+      <p>Twenty-four invaders, three ships. Hold the line for as long as you can.</p>
+      <button id="launch" class="primary big" type="button">Launch ▶</button>
+      <p class="muted">or press space</p>
+      <dl id="career" class="cards"></dl>
+      <div class="columns">
+        <div class="box">
+          <h3>Your best games</h3>
+          <table><thead><tr><th>#</th><th>Score</th><th>Level</th><th>Kills</th><th>Accuracy</th><th>Time</th></tr></thead><tbody id="runs"></tbody></table>
+          <button id="clear" type="button">Clear my records</button>
+        </div>
+        <div class="box">
+          <h3>How to play</h3>
+          <ul>
+            <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> move the ship</li>
+            <li><kbd>space</kbd> fire</li>
+            <li><kbd>P</kbd> or <kbd>Esc</kbd> pause and resume</li>
+            <li>On a phone, drag to move; firing is automatic</li>
+          </ul>
+          <h3>Scoring</h3>
+          <ul>
+            <li>Each invader takes two hits</li>
+            <li>A kill is worth 10 × the level</li>
+            <li>Each level is faster and fires more</li>
+          </ul>
+        </div>
+      </div>
+      <p class="credit"><b>Built by Mithun Hettige</b> for the JavaScript module during studies at NIBM, to practise game loops, keyboard input and collision detection.</p>
+    </div>
+  </section>
+  <script src="game.js"></script>
+</body>
+</html>
